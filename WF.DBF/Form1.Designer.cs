@@ -1,4 +1,4 @@
-﻿namespace WF.DBF
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿namespace WF.DBF
 {
     partial class Form1
     {
@@ -23,8 +23,8 @@
         #region Windows Form Designer generated code
 
         /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent()
         {
@@ -89,14 +89,30 @@
             btnChooseExcelFile = new Button();
             label2 = new Label();
             tabPage3 = new TabPage();
-            txtClipboardText = new TextBox();
+            tableLayoutPanel9 = new TableLayoutPanel();
+            panel1 = new Panel();
             btnReadClipboard = new Button();
+            lblClipboardStatus = new Label();
+            chkCustomHeaders = new CheckBox();
+            panelHeaderEditor = new Panel();
+            dataGridViewHeaders = new DataGridView();
+            lblHeaderInstructions = new Label();
+            btnApplyHeaders = new Button();
+            dataGridViewClipboard = new DataGridView();
+            panel2 = new Panel();
+            btnExportClipboardToExcel = new Button();
+            btnExportClipboardToDBF = new Button();
+            txtClipboardSavePath = new TextBox();
+            btnChooseClipboardSavePath = new Button();
+            label3 = new Label();
             tabPage4 = new TabPage();
             btnBatchSplitDBFHeader = new Button();
             tabPage5 = new TabPage();
             tableLayoutPanel8 = new TableLayoutPanel();
+            txtClipboardText = new TextBox();
             miniToolStrip = new MenuStrip();
             ofdExcelFile = new OpenFileDialog();
+            folderBrowserDialog1 = new FolderBrowserDialog();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             tableLayoutPanel3.SuspendLayout();
@@ -114,6 +130,12 @@
             tableLayoutPanel6.SuspendLayout();
             tableLayoutPanel5.SuspendLayout();
             tabPage3.SuspendLayout();
+            tableLayoutPanel9.SuspendLayout();
+            panel1.SuspendLayout();
+            panelHeaderEditor.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewHeaders).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewClipboard).BeginInit();
+            panel2.SuspendLayout();
             tabPage4.SuspendLayout();
             tabPage5.SuspendLayout();
             SuspendLayout();
@@ -197,7 +219,6 @@
             dataGridView1.Dock = DockStyle.Fill;
             dataGridView1.Location = new Point(3, 3);
             dataGridView1.Name = "dataGridView1";
-            dataGridView1.RowTemplate.Height = 25;
             dataGridView1.Size = new Size(902, 313);
             dataGridView1.TabIndex = 0;
             dataGridView1.CellContentClick += dataGridView1_CellContentClick;
@@ -485,7 +506,6 @@
             dataGridView2.Dock = DockStyle.Fill;
             dataGridView2.Location = new Point(3, 3);
             dataGridView2.Name = "dataGridView2";
-            dataGridView2.RowTemplate.Height = 25;
             dataGridView2.Size = new Size(908, 319);
             dataGridView2.TabIndex = 0;
             dataGridView2.CellContentClick += dataGridView2_CellContentClick;
@@ -729,8 +749,7 @@
             // 
             // tabPage3
             // 
-            tabPage3.Controls.Add(txtClipboardText);
-            tabPage3.Controls.Add(btnReadClipboard);
+            tabPage3.Controls.Add(tableLayoutPanel9);
             tabPage3.Location = new Point(4, 26);
             tabPage3.Name = "tabPage3";
             tabPage3.Padding = new Padding(3);
@@ -739,23 +758,177 @@
             tabPage3.Text = "读取剪切板";
             tabPage3.UseVisualStyleBackColor = true;
             // 
-            // txtClipboardText
+            // tableLayoutPanel9
             // 
-            txtClipboardText.Location = new Point(49, 96);
-            txtClipboardText.Multiline = true;
-            txtClipboardText.Name = "txtClipboardText";
-            txtClipboardText.Size = new Size(526, 227);
-            txtClipboardText.TabIndex = 1;
+            tableLayoutPanel9.ColumnCount = 1;
+            tableLayoutPanel9.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanel9.Controls.Add(panel1, 0, 0);
+            tableLayoutPanel9.Controls.Add(panelHeaderEditor, 0, 1);
+            tableLayoutPanel9.Controls.Add(dataGridViewClipboard, 0, 2);
+            tableLayoutPanel9.Controls.Add(panel2, 0, 3);
+            tableLayoutPanel9.Dock = DockStyle.Fill;
+            tableLayoutPanel9.Location = new Point(3, 3);
+            tableLayoutPanel9.Name = "tableLayoutPanel9";
+            tableLayoutPanel9.RowCount = 4;
+            tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
+            tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Absolute, 120F));
+            tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
+            tableLayoutPanel9.Size = new Size(920, 464);
+            tableLayoutPanel9.TabIndex = 0;
+            // 
+            // panel1
+            // 
+            panel1.Controls.Add(btnReadClipboard);
+            panel1.Controls.Add(lblClipboardStatus);
+            panel1.Controls.Add(chkCustomHeaders);
+            panel1.Dock = DockStyle.Fill;
+            panel1.Location = new Point(3, 3);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(914, 34);
+            panel1.TabIndex = 0;
             // 
             // btnReadClipboard
             // 
-            btnReadClipboard.Location = new Point(18, 15);
+            btnReadClipboard.Location = new Point(5, 5);
             btnReadClipboard.Name = "btnReadClipboard";
-            btnReadClipboard.Size = new Size(75, 23);
+            btnReadClipboard.Size = new Size(120, 25);
             btnReadClipboard.TabIndex = 0;
-            btnReadClipboard.Text = "button1";
+            btnReadClipboard.Text = "读取剪切板";
             btnReadClipboard.UseVisualStyleBackColor = true;
             btnReadClipboard.Click += btnReadClipboard_Click;
+            // 
+            // lblClipboardStatus
+            // 
+            lblClipboardStatus.AutoSize = true;
+            lblClipboardStatus.Location = new Point(140, 9);
+            lblClipboardStatus.Name = "lblClipboardStatus";
+            lblClipboardStatus.Size = new Size(109, 17);
+            lblClipboardStatus.TabIndex = 1;
+            lblClipboardStatus.Text = "请从Excel复制数据";
+            // 
+            // chkCustomHeaders
+            // 
+            chkCustomHeaders.AutoSize = true;
+            chkCustomHeaders.Location = new Point(350, 9);
+            chkCustomHeaders.Name = "chkCustomHeaders";
+            chkCustomHeaders.Size = new Size(111, 21);
+            chkCustomHeaders.TabIndex = 2;
+            chkCustomHeaders.Text = "使用自定义表头";
+            chkCustomHeaders.UseVisualStyleBackColor = true;
+            chkCustomHeaders.CheckedChanged += chkCustomHeaders_CheckedChanged;
+            // 
+            // panelHeaderEditor
+            // 
+            panelHeaderEditor.Controls.Add(dataGridViewHeaders);
+            panelHeaderEditor.Controls.Add(lblHeaderInstructions);
+            panelHeaderEditor.Controls.Add(btnApplyHeaders);
+            panelHeaderEditor.Dock = DockStyle.Fill;
+            panelHeaderEditor.Location = new Point(3, 43);
+            panelHeaderEditor.Name = "panelHeaderEditor";
+            panelHeaderEditor.Size = new Size(914, 114);
+            panelHeaderEditor.TabIndex = 3;
+            panelHeaderEditor.Visible = false;
+            // 
+            // dataGridViewHeaders
+            // 
+            dataGridViewHeaders.AllowUserToAddRows = false;
+            dataGridViewHeaders.AllowUserToDeleteRows = false;
+            dataGridViewHeaders.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dataGridViewHeaders.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewHeaders.Location = new Point(5, 25);
+            dataGridViewHeaders.Name = "dataGridViewHeaders";
+            dataGridViewHeaders.Size = new Size(1537, 98);
+            dataGridViewHeaders.TabIndex = 0;
+            // 
+            // lblHeaderInstructions
+            // 
+            lblHeaderInstructions.AutoSize = true;
+            lblHeaderInstructions.Location = new Point(5, 5);
+            lblHeaderInstructions.Name = "lblHeaderInstructions";
+            lblHeaderInstructions.Size = new Size(210, 17);
+            lblHeaderInstructions.TabIndex = 1;
+            lblHeaderInstructions.Text = "请编辑表头名称，然后点击“应用”按钮";
+            // 
+            // btnApplyHeaders
+            // 
+            btnApplyHeaders.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnApplyHeaders.Location = new Point(1548, 25);
+            btnApplyHeaders.Name = "btnApplyHeaders";
+            btnApplyHeaders.Size = new Size(75, 25);
+            btnApplyHeaders.TabIndex = 2;
+            btnApplyHeaders.Text = "应用";
+            btnApplyHeaders.UseVisualStyleBackColor = true;
+            btnApplyHeaders.Click += btnApplyHeaders_Click;
+            // 
+            // dataGridViewClipboard
+            // 
+            dataGridViewClipboard.AllowUserToAddRows = false;
+            dataGridViewClipboard.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewClipboard.Dock = DockStyle.Fill;
+            dataGridViewClipboard.Location = new Point(3, 163);
+            dataGridViewClipboard.Name = "dataGridViewClipboard";
+            dataGridViewClipboard.Size = new Size(914, 258);
+            dataGridViewClipboard.TabIndex = 1;
+            // 
+            // panel2
+            // 
+            panel2.Controls.Add(btnExportClipboardToExcel);
+            panel2.Controls.Add(btnExportClipboardToDBF);
+            panel2.Controls.Add(txtClipboardSavePath);
+            panel2.Controls.Add(btnChooseClipboardSavePath);
+            panel2.Controls.Add(label3);
+            panel2.Dock = DockStyle.Fill;
+            panel2.Location = new Point(3, 427);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(914, 34);
+            panel2.TabIndex = 2;
+            // 
+            // btnExportClipboardToExcel
+            // 
+            btnExportClipboardToExcel.Location = new Point(5, 5);
+            btnExportClipboardToExcel.Name = "btnExportClipboardToExcel";
+            btnExportClipboardToExcel.Size = new Size(120, 25);
+            btnExportClipboardToExcel.TabIndex = 0;
+            btnExportClipboardToExcel.Text = "导出为Excel";
+            btnExportClipboardToExcel.UseVisualStyleBackColor = true;
+            btnExportClipboardToExcel.Click += btnExportClipboardToExcel_Click;
+            // 
+            // btnExportClipboardToDBF
+            // 
+            btnExportClipboardToDBF.Location = new Point(140, 5);
+            btnExportClipboardToDBF.Name = "btnExportClipboardToDBF";
+            btnExportClipboardToDBF.Size = new Size(120, 25);
+            btnExportClipboardToDBF.TabIndex = 1;
+            btnExportClipboardToDBF.Text = "导出为DBF";
+            btnExportClipboardToDBF.UseVisualStyleBackColor = true;
+            btnExportClipboardToDBF.Click += btnExportClipboardToDBF_Click;
+            // 
+            // txtClipboardSavePath
+            // 
+            txtClipboardSavePath.Location = new Point(350, 6);
+            txtClipboardSavePath.Name = "txtClipboardSavePath";
+            txtClipboardSavePath.Size = new Size(480, 23);
+            txtClipboardSavePath.TabIndex = 2;
+            // 
+            // btnChooseClipboardSavePath
+            // 
+            btnChooseClipboardSavePath.Location = new Point(836, 5);
+            btnChooseClipboardSavePath.Name = "btnChooseClipboardSavePath";
+            btnChooseClipboardSavePath.Size = new Size(75, 25);
+            btnChooseClipboardSavePath.TabIndex = 3;
+            btnChooseClipboardSavePath.Text = "...浏览";
+            btnChooseClipboardSavePath.UseVisualStyleBackColor = true;
+            btnChooseClipboardSavePath.Click += btnChooseClipboardSavePath_Click;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(280, 9);
+            label3.Name = "label3";
+            label3.Size = new Size(59, 17);
+            label3.TabIndex = 4;
+            label3.Text = "保存路径:";
             // 
             // tabPage4
             // 
@@ -800,6 +973,15 @@
             tableLayoutPanel8.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             tableLayoutPanel8.Size = new Size(920, 464);
             tableLayoutPanel8.TabIndex = 0;
+            // 
+            // txtClipboardText
+            // 
+            txtClipboardText.Location = new Point(49, 96);
+            txtClipboardText.Multiline = true;
+            txtClipboardText.Name = "txtClipboardText";
+            txtClipboardText.Size = new Size(526, 227);
+            txtClipboardText.TabIndex = 1;
+            txtClipboardText.Visible = false;
             // 
             // miniToolStrip
             // 
@@ -851,7 +1033,15 @@
             tableLayoutPanel5.ResumeLayout(false);
             tableLayoutPanel5.PerformLayout();
             tabPage3.ResumeLayout(false);
-            tabPage3.PerformLayout();
+            tableLayoutPanel9.ResumeLayout(false);
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
+            panelHeaderEditor.ResumeLayout(false);
+            panelHeaderEditor.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewHeaders).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewClipboard).EndInit();
+            panel2.ResumeLayout(false);
+            panel2.PerformLayout();
             tabPage4.ResumeLayout(false);
             tabPage5.ResumeLayout(false);
             ResumeLayout(false);
@@ -869,7 +1059,7 @@
         private Button btnDBFReader;
         private Button btnShowContent;
         private TableLayoutPanel tableLayoutPanel1;
-        private TextBox txtDBFFilePath;
+        private System.Windows.Forms.TextBox txtDBFFilePath;
         private Button btnChooseDBFFile;
         private Label label1;
         private MenuStrip miniToolStrip;
@@ -935,5 +1125,21 @@
         private Button btnBatchSplitDBFHeader;
         private Button btnReadClipboard;
         private TextBox txtClipboardText;
+        private TableLayoutPanel tableLayoutPanel9;
+        private Panel panel1;
+        private Label lblClipboardStatus;
+        private DataGridView dataGridViewClipboard;
+        private Panel panel2;
+        private Button btnExportClipboardToExcel;
+        private Button btnExportClipboardToDBF;
+        private TextBox txtClipboardSavePath;
+        private Button btnChooseClipboardSavePath;
+        private Label label3;
+        private FolderBrowserDialog folderBrowserDialog1;
+        private CheckBox chkCustomHeaders;
+        private Panel panelHeaderEditor;
+        private DataGridView dataGridViewHeaders;
+        private Label lblHeaderInstructions;
+        private Button btnApplyHeaders;
     }
 }

@@ -237,8 +237,8 @@ namespace WF.DBF
                 int rows = QueryDt.Rows.Count;
                 int columns = QueryDt.Columns.Count;
 
-                // 设置默认编码为 GB2312
-                Encoding encoding = DBFUtil.GetEncoding("GB2312");
+                // 设置默认编码为 GBK 以获得更好的中文支持
+                Encoding encoding = DBFUtil.GetEncoding("GBK");
                 DbfFile dbf = new DbfFile(encoding);
                 dbf.Open(filename, FileMode.Create);
                 foreach (DataGridViewDBFField field in this.selectedFields)

@@ -75,11 +75,11 @@ namespace WF.DBF
                 Directory.CreateDirectory(destFilePath);
             }
 
-            // 3. 遍历所有DBF文件, 对表头字段进行拆分, 写入到新的文件 
-            Encoding encoding = DBFUtil.GetEncoding("GB2312");
+            // 3. 遍历所有DBF文件, 对表头字段进行拆分, 写入到新的文件
+            // 使用更兼容的编码检测
             foreach (string df in dbfFiles)
             {
-                // 获取 DBF 文件对象
+                // 获取 DBF 文件对象，使用智能编码检测
                 DBFUtil.TDbfTable dbfTable = new DBFUtil.TDbfTable(df);
                 // 读取到的文件内容总条数
                 int rows = dbfTable.Table.Rows.Count;
@@ -95,7 +95,10 @@ namespace WF.DBF
                 }
                 string destFile = destFilePath + suffixPath + newFileName;
                 Path.GetDirectoryName(destFile);
-                DbfFile destDbf = new DbfFile(encoding);
+                
+                // 使用与源文件相同的编码以保持中文字符的正确性
+                Encoding outputEncoding = dbfTable.Encoding;
+                DbfFile destDbf = new DbfFile(outputEncoding);
                 destDbf.Open(destFile, FileMode.Create);
 
                 // 记录需要拆分的表头字段索引
